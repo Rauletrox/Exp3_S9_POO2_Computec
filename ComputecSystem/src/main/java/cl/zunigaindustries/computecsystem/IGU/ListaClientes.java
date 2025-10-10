@@ -1,13 +1,17 @@
 
 package cl.zunigaindustries.computecsystem.IGU;
 
+import cl.zunigaindustries.computecsystem.logica.Cliente;
+import cl.zunigaindustries.computecsystem.persistencia.ClienteDAO;
 import java.awt.Image;
 import java.net.URL;
+import java.util.List;
 import javax.swing.ImageIcon;
 
 
 public class ListaClientes extends javax.swing.JFrame {
 
+    private Cliente clienteSeleccionado; // Variable para almacenar el cliente seleccionado
     
     public ListaClientes() {
         initComponents();
@@ -45,6 +49,8 @@ public class ListaClientes extends javax.swing.JFrame {
         }
         // --- FIN DEL CÓDIGO PARA CARGAR IMÁGEN ---
         
+        //--- AQUÍ CARGO LOS CLIENTES AL INICIAR LA VENTANA
+        cargarClientesEnTabla();
     }
 
     
@@ -57,16 +63,16 @@ public class ListaClientes extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
-        jButton1 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnActualizarCliente = new javax.swing.JButton();
+        btnVolverAlMenu = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        ListadoDeClientes = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(153, 153, 153));
 
-        jPanel2.setBackground(new java.awt.Color(153, 153, 153));
+        jPanel2.setBackground(new java.awt.Color(23, 24, 28));
 
         jLabel2.setBackground(new java.awt.Color(255, 255, 255));
         jLabel2.setFont(new java.awt.Font("Arial Black", 1, 24)); // NOI18N
@@ -75,16 +81,21 @@ public class ListaClientes extends javax.swing.JFrame {
 
         jLabel1.setText("Logo de Computec");
 
-        jButton1.setText("ACTUALIZAR CLIENTE");
-
-        jButton3.setText("VOLVER AL MENÚ PRINCIPAL");
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
+        btnActualizarCliente.setText("ACTUALIZAR CLIENTE");
+        btnActualizarCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
+                btnActualizarClienteActionPerformed(evt);
             }
         });
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        btnVolverAlMenu.setText("VOLVER AL MENÚ PRINCIPAL");
+        btnVolverAlMenu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverAlMenuActionPerformed(evt);
+            }
+        });
+
+        ListadoDeClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -95,7 +106,7 @@ public class ListaClientes extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(ListadoDeClientes);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -119,9 +130,9 @@ public class ListaClientes extends javax.swing.JFrame {
                 .addGap(0, 12, Short.MAX_VALUE))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(139, 139, 139)
-                .addComponent(jButton1)
+                .addComponent(btnActualizarCliente)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton3)
+                .addComponent(btnVolverAlMenu)
                 .addGap(79, 79, 79))
         );
         jPanel2Layout.setVerticalGroup(
@@ -137,8 +148,8 @@ public class ListaClientes extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton3))
+                    .addComponent(btnActualizarCliente)
+                    .addComponent(btnVolverAlMenu))
                 .addGap(13, 13, 13))
         );
 
@@ -171,23 +182,149 @@ public class ListaClientes extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void btnVolverAlMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverAlMenuActionPerformed
         MainMenu pantalla = new MainMenu();
         pantalla.setVisible(true);
         pantalla.setLocationRelativeTo(null);
-    }//GEN-LAST:event_jButton3ActionPerformed
+        //cerrar esta ventana
+        this.dispose();
+    }//GEN-LAST:event_btnVolverAlMenuActionPerformed
+
+    private void btnActualizarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarClienteActionPerformed
+        clienteSeleccionado = obtenerClienteSeleccionado();
+    
+        if (clienteSeleccionado != null) {
+        // Abrir ventana de actualización
+        ActualizarCliente ventanaActualizar = new ActualizarCliente(clienteSeleccionado);
+        ventanaActualizar.setVisible(true);
+        ventanaActualizar.setLocationRelativeTo(null);
+        
+        //cerrar esta ventana
+        this.dispose();
+        }
+    }//GEN-LAST:event_btnActualizarClienteActionPerformed
 
     
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JTable ListadoDeClientes;
+    private javax.swing.JButton btnActualizarCliente;
+    private javax.swing.JButton btnVolverAlMenu;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
+
+    //AQUÍ CREO EL MÉTODO PARA CARGAR LOS CLIENTES EN LA TABLA
+    private void cargarClientesEnTabla() {
+        ClienteDAO clienteDAO = new ClienteDAO();
+        List<Cliente> clientes = clienteDAO.obtenerTodosLosClientes();
+        
+        // Definir los nombres de las columnas
+        String[] columnNames = {
+            "ID",//Lo vamos a dejar oculto
+            "Nombre Completo", 
+            "RUT", 
+            "Dirección", 
+            "Comuna", 
+            "Correo Electrónico", 
+            "Teléfono", 
+            "Fecha y Hora de Registro"
+        };
+        
+            if (clientes.isEmpty()) {
+            // Mostrar mensaje cuando no hay clientes
+            Object[][] data = {{"No hay clientes registrados", "", "", "", "", "", ""}};
+            javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(data, columnNames) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false;
+                }
+            };
+            ListadoDeClientes.setModel(model);
+        } else {
+        
+                // Crear matriz de datos va a tener 8 columnas (ID OCULTO)
+        Object[][] data = new Object[clientes.size()][8];
+        
+        for (int i = 0; i < clientes.size(); i++) {
+            Cliente cliente = clientes.get(i);
+            data[i][0] = cliente.getId_cliente(); // ID
+            data[i][1] = cliente.getNombre_completo();
+            data[i][2] = cliente.getRut();
+            data[i][3] = cliente.getDireccion();
+            data[i][4] = cliente.getComuna();
+            data[i][5] = cliente.getEmail();
+            data[i][6] = cliente.getTelefono();
+            data[i][7] = cliente.getFecha();
+        }
+        
+                // Crear el modelo de tabla
+        javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(data, columnNames) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                // Hacer que todas las celdas sean no editables
+                return false;
+            }
+        };
+        
+        // Establecer el modelo en la tabla
+        ListadoDeClientes.setModel(model);
+              // ✅ OCULTAR COLUMNA ID SOLO SI EXISTE
+        try {
+            if (ListadoDeClientes.getColumnModel().getColumnCount() > 0) {
+                ListadoDeClientes.removeColumn(ListadoDeClientes.getColumnModel().getColumn(0));
+            }
+        } catch (Exception e) {
+            System.out.println("⚠️ No se pudo ocultar la columna ID: " + e.getMessage());
+        }
+        
+        configurarTabla();
+        }
+        
+    }
+
+    // ✅ MÉTODO PARA CONFIGURAR LA APARIENCIA DE LA TABLA
+    private void configurarTabla() {
+        
+        // Ajustar el ancho de las columnas
+        ListadoDeClientes.getColumnModel().getColumn(0).setPreferredWidth(150); // Nombre
+        ListadoDeClientes.getColumnModel().getColumn(1).setPreferredWidth(100); // RUT
+        ListadoDeClientes.getColumnModel().getColumn(2).setPreferredWidth(150); // Dirección
+        ListadoDeClientes.getColumnModel().getColumn(3).setPreferredWidth(100); // Comuna
+        ListadoDeClientes.getColumnModel().getColumn(4).setPreferredWidth(150); // Email
+        ListadoDeClientes.getColumnModel().getColumn(5).setPreferredWidth(100); // Teléfono
+        ListadoDeClientes.getColumnModel().getColumn(6).setPreferredWidth(150); // Fecha
+        
+        // Hacer que la tabla sea scrollable
+        ListadoDeClientes.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        
+        // Permitir selección de una sola fila
+        ListadoDeClientes.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+    }
+    
+    // ✅ MÉTODO PARA ACTUALIZAR LA TABLA (llamado desde el botón)
+    private void actualizarListaClientes() {
+        cargarClientesEnTabla();
+        javax.swing.JOptionPane.showMessageDialog(this, "✅ Lista de clientes actualizada");
+    }
+    // ✅ MÉTODO PARA OBTENER CLIENTE SELECCIONADO
+    private Cliente obtenerClienteSeleccionado() {
+        int filaSeleccionada = ListadoDeClientes.getSelectedRow();
+
+        if (filaSeleccionada == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "❌ Por favor, seleccione un cliente de la lista");
+            return null;
+        }
+
+        // Obtener el ID del cliente seleccionado (columna 0 oculta)
+        int idCliente = (int) ListadoDeClientes.getModel().getValueAt(filaSeleccionada, 0);
+
+        ClienteDAO clienteDAO = new ClienteDAO();
+        return clienteDAO.obtenerClientePorId(idCliente);
+    }
+    
 }

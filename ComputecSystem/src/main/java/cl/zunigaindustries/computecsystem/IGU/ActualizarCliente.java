@@ -1,15 +1,18 @@
 package cl.zunigaindustries.computecsystem.IGU;
 
+import cl.zunigaindustries.computecsystem.logica.Cliente;
+import cl.zunigaindustries.computecsystem.persistencia.ClienteDAO;
 import java.awt.Image;
 import java.net.URL;
 import javax.swing.ImageIcon;
 
 
 public class ActualizarCliente extends javax.swing.JFrame {
-
-    
-    public ActualizarCliente() {
+    private Cliente clienteActual; // ✅ Cliente que se está actualizando
+      
+    public ActualizarCliente(Cliente cliente) {
         initComponents();
+        this.clienteActual = cliente;
         // --- CÓDIGO PARA CARGAR Y ESCALAR EL ICONO (IMÁGEN) ---
         
         // La ruta debe ser relativa a la raíz del classpath (src/main/resources) y debe empezar con '/'
@@ -43,8 +46,13 @@ public class ActualizarCliente extends javax.swing.JFrame {
             jLabel8.setText("Logo no encontrado");
         }
         // --- FIN DEL CÓDIGO PARA CARGAR IMÁGEN ---
+        // ✅ CARGAR DATOS DEL CLIENTE EN LOS CAMPOS
+        cargarDatosCliente();
+        
     }
 
+    
+    
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -59,22 +67,22 @@ public class ActualizarCliente extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        jTextField5 = new javax.swing.JTextField();
-        jTextField6 = new javax.swing.JTextField();
+        txtNombreApellido = new javax.swing.JTextField();
+        txtRUT = new javax.swing.JTextField();
+        txtDireccion = new javax.swing.JTextField();
+        txtComuna = new javax.swing.JTextField();
+        txtCelular = new javax.swing.JTextField();
+        txtEmail = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
-        jButton1 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnActualizar = new javax.swing.JButton();
+        btnVolverMenu = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(153, 153, 153));
 
-        jPanel2.setBackground(new java.awt.Color(153, 153, 153));
+        jPanel2.setBackground(new java.awt.Color(23, 23, 28));
 
         jLabel2.setBackground(new java.awt.Color(255, 255, 255));
         jLabel2.setFont(new java.awt.Font("Arial Black", 1, 24)); // NOI18N
@@ -105,26 +113,19 @@ public class ActualizarCliente extends javax.swing.JFrame {
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("Número de celular:");
 
-        jTextField1.setText("jTextField1");
-
-        jTextField2.setText("jTextField2");
-
-        jTextField3.setText("jTextField3");
-
-        jTextField4.setText("jTextField4");
-
-        jTextField5.setText("jTextField5");
-
-        jTextField6.setText("jTextField6");
-
         jLabel8.setText("Logo de Computec");
 
-        jButton1.setText("ACTUALIZAR");
-
-        jButton3.setText("VOLVER AL MENÚ PRINCIPAL");
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
+        btnActualizar.setText("ACTUALIZAR CAMBIOS");
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
+                btnActualizarActionPerformed(evt);
+            }
+        });
+
+        btnVolverMenu.setText("VOLVER AL MENÚ PRINCIPAL");
+        btnVolverMenu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverMenuActionPerformed(evt);
             }
         });
 
@@ -148,33 +149,33 @@ public class ActualizarCliente extends javax.swing.JFrame {
                                     .addGroup(jPanel2Layout.createSequentialGroup()
                                         .addComponent(jLabel6)
                                         .addGap(18, 18, 18)
-                                        .addComponent(jTextField6, javax.swing.GroupLayout.DEFAULT_SIZE, 276, Short.MAX_VALUE))
+                                        .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 276, Short.MAX_VALUE))
                                     .addGroup(jPanel2Layout.createSequentialGroup()
                                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jLabel1)
                                             .addComponent(jLabel4))
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 279, Short.MAX_VALUE)
-                                            .addComponent(jTextField3)))))
+                                            .addComponent(txtNombreApellido, javax.swing.GroupLayout.DEFAULT_SIZE, 279, Short.MAX_VALUE)
+                                            .addComponent(txtDireccion)))))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addGap(139, 139, 139)
-                                .addComponent(jButton1)))
+                                .addComponent(btnActualizar)))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jButton3)
+                            .addComponent(btnVolverMenu)
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(jLabel7)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jTextField5, javax.swing.GroupLayout.DEFAULT_SIZE, 130, Short.MAX_VALUE))
+                                .addComponent(txtCelular, javax.swing.GroupLayout.DEFAULT_SIZE, 130, Short.MAX_VALUE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel5)
                                     .addComponent(jLabel3))
                                 .addGap(18, 18, 18)
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jTextField2, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
-                                    .addComponent(jTextField4))))))
+                                    .addComponent(txtRUT, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
+                                    .addComponent(txtComuna))))))
                 .addContainerGap(31, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addGap(0, 178, Short.MAX_VALUE)
@@ -194,24 +195,24 @@ public class ActualizarCliente extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(jLabel3)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNombreApellido, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtRUT, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(23, 23, 23)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
                     .addComponent(jLabel5)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtComuna, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
                     .addComponent(jLabel6)
-                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtCelular, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton3))
+                    .addComponent(btnActualizar)
+                    .addComponent(btnVolverMenu))
                 .addGap(33, 33, 33))
         );
 
@@ -240,19 +241,26 @@ public class ActualizarCliente extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void btnVolverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverMenuActionPerformed
         MainMenu pantalla = new MainMenu();
         pantalla.setVisible(true);
         pantalla.setLocationRelativeTo(null);
+        this.dispose();
         
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_btnVolverMenuActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        actualizarCliente();
+        //cerrar esta ventana
+        this.dispose();
+    }//GEN-LAST:event_btnActualizarActionPerformed
 
     
   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton btnActualizar;
+    private javax.swing.JButton btnVolverMenu;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -264,11 +272,72 @@ public class ActualizarCliente extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
+    private javax.swing.JTextField txtCelular;
+    private javax.swing.JTextField txtComuna;
+    private javax.swing.JTextField txtDireccion;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtNombreApellido;
+    private javax.swing.JTextField txtRUT;
     // End of variables declaration//GEN-END:variables
+
+    private void cargarDatosCliente() {
+    //✅ MÉTODO PARA CARGAR DATOS EN LOS CAMPOS
+        
+        if (clienteActual != null) {
+            txtNombreApellido.setText(clienteActual.getNombre_completo());
+            txtRUT.setText(clienteActual.getRut());
+            txtDireccion.setText(clienteActual.getDireccion());
+            txtComuna.setText(clienteActual.getComuna());
+            txtCelular.setText(clienteActual.getTelefono());
+            txtEmail.setText(clienteActual.getEmail());
+            }
+    }
+
+    private void actualizarCliente() {
+    // ✅ MÉTODO PARA ACTUALIZAR CLIENTE
+    // Validar que hay un cliente seleccionado
+    if (clienteActual == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "❌ No hay cliente seleccionado para actualizar");
+        return;
+    }
+    
+    // Obtener datos de los campos
+    String rut = txtRUT.getText();
+    String nombreCompleto = txtNombreApellido.getText();
+    String direccion = txtDireccion.getText();
+    String comuna = txtComuna.getText();
+    String telefono = txtCelular.getText();
+    String email = txtEmail.getText();
+    
+    // Validaciones básicas
+    if (rut.isEmpty() || nombreCompleto.isEmpty() || direccion.isEmpty() || 
+        comuna.isEmpty() || telefono.isEmpty() || email.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "❌ Todos los campos son obligatorios");
+        return;
+    }
+    
+    // Actualizar objeto cliente
+    clienteActual.setRut(rut);
+    clienteActual.setNombre_completo(nombreCompleto);
+    clienteActual.setDireccion(direccion);
+    clienteActual.setComuna(comuna);
+    clienteActual.setTelefono(telefono);
+    clienteActual.setEmail(email);
+    
+    // Guardar en la base de datos
+        ClienteDAO clienteDAO = new ClienteDAO();
+        boolean actualizado = clienteDAO.actualizarCliente(clienteActual);
+
+        if (actualizado) {
+            javax.swing.JOptionPane.showMessageDialog(this, "✅ Cliente actualizado correctamente");
+
+            // Volver a la lista de clientes
+            ListaClientes listaClientes = new ListaClientes();
+            listaClientes.setVisible(true);
+            listaClientes.setLocationRelativeTo(null);
+            this.dispose(); // Cerrar ventana actual
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "❌ Error al actualizar el cliente");
+        }
+    }
 }

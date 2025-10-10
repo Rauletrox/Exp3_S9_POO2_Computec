@@ -67,12 +67,12 @@ public class MainMenu extends javax.swing.JFrame {
         btnRegistrarCliente = new javax.swing.JButton();
         btnRegistroDeEquipos = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        btnReporte = new javax.swing.JButton();
         jSeparator1 = new javax.swing.JSeparator();
         jLabel2 = new javax.swing.JLabel();
         btnTestConexion = new javax.swing.JButton();
         btnListaDeClientes = new javax.swing.JButton();
-        jButton8 = new javax.swing.JButton();
+        btnListaEquipos = new javax.swing.JButton();
 
         menu1.setLabel("File");
         menuBar1.add(menu1);
@@ -90,7 +90,7 @@ public class MainMenu extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+        jPanel1.setBackground(new java.awt.Color(23, 24, 28));
 
         jLabel1.setBackground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Logo de Computec");
@@ -116,10 +116,10 @@ public class MainMenu extends javax.swing.JFrame {
             }
         });
 
-        jButton4.setText("Reporte");
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
+        btnReporte.setText("Reporte");
+        btnReporte.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
+                btnReporteActionPerformed(evt);
             }
         });
 
@@ -142,7 +142,12 @@ public class MainMenu extends javax.swing.JFrame {
             }
         });
 
-        jButton8.setText("Lista de Equipos");
+        btnListaEquipos.setText("Lista de Equipos");
+        btnListaEquipos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnListaEquiposActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -170,11 +175,11 @@ public class MainMenu extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(btnRegistroDeEquipos)
                 .addGap(18, 18, 18)
-                .addComponent(jButton8)
+                .addComponent(btnListaEquipos)
                 .addGap(0, 45, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(114, 114, 114)
-                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnReporte, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(127, 127, 127))
@@ -195,11 +200,11 @@ public class MainMenu extends javax.swing.JFrame {
                     .addComponent(btnRegistrarCliente)
                     .addComponent(btnRegistroDeEquipos)
                     .addComponent(btnListaDeClientes)
-                    .addComponent(jButton8))
+                    .addComponent(btnListaEquipos))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton3)
-                    .addComponent(jButton4))
+                    .addComponent(btnReporte))
                 .addGap(94, 94, 94))
         );
 
@@ -247,11 +252,11 @@ public class MainMenu extends javax.swing.JFrame {
         pantalla.setLocationRelativeTo(null);
     }//GEN-LAST:event_btnRegistroDeEquiposActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void btnReporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteActionPerformed
         Reportes pantalla = new Reportes();
         pantalla.setVisible(true);
         pantalla.setLocationRelativeTo(null);
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_btnReporteActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         RegistroDeVentas pantalla = new RegistroDeVentas();
@@ -259,18 +264,24 @@ public class MainMenu extends javax.swing.JFrame {
         pantalla.setLocationRelativeTo(null);
     }//GEN-LAST:event_jButton3ActionPerformed
 
+    private void btnListaEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListaEquiposActionPerformed
+        ListaDeEquipos pantalla = new ListaDeEquipos();
+        pantalla.setVisible(true);
+        pantalla.setLocationRelativeTo(null);
+    }//GEN-LAST:event_btnListaEquiposActionPerformed
+
 
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnListaDeClientes;
+    private javax.swing.JButton btnListaEquipos;
     private javax.swing.JButton btnRegistrarCliente;
     private javax.swing.JButton btnRegistroDeEquipos;
+    private javax.swing.JButton btnReporte;
     private javax.swing.JButton btnTestConexion;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton8;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
