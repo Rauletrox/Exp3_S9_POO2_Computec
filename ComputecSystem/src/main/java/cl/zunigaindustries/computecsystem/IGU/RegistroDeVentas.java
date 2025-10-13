@@ -16,6 +16,7 @@ public class RegistroDeVentas extends javax.swing.JFrame {
 
     private Cliente clienteSeleccionado;
     private Equipo equipoSeleccionado;
+    private double precioOriginal; // Para guardar el precio sin descuento
     
     public RegistroDeVentas() {
         initComponents();
@@ -30,6 +31,16 @@ public class RegistroDeVentas extends javax.swing.JFrame {
         // ✅ CONECTAR BOTONES
         btnBuscarCliente.addActionListener(e -> buscarCliente());
         btnRegistroVenta.addActionListener(e -> registrarVenta());
+        
+        // ✅ INICIALIZAR COMBOBOX DE DESCUENTO
+        inicializarComboDescuento();
+        
+        // ✅ AGREGAR MOUSE LISTENER A LA TABLA (ESTO FALTA)
+        tablaEquipos.addMouseListener(new java.awt.event.MouseAdapter() {
+        public void mouseClicked(java.awt.event.MouseEvent evt) {
+            tablaEquiposMouseClicked(evt);
+            }
+        });
     }
 
     
@@ -62,6 +73,11 @@ public class RegistroDeVentas extends javax.swing.JFrame {
         btnRegistroVenta = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
         btnVolverMenu = new javax.swing.JButton();
+        jLabel10 = new javax.swing.JLabel();
+        cmbDescuento = new javax.swing.JComboBox<>();
+        jLabel11 = new javax.swing.JLabel();
+        txtValorFinal = new javax.swing.JTextField();
+        jLabel12 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -145,6 +161,31 @@ public class RegistroDeVentas extends javax.swing.JFrame {
             }
         });
 
+        jLabel10.setFont(new java.awt.Font("Helvetica Neue", 3, 13)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel10.setText("% Descuento");
+
+        cmbDescuento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "0", "15", "30", "50" }));
+        cmbDescuento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbDescuentoActionPerformed(evt);
+            }
+        });
+
+        jLabel11.setFont(new java.awt.Font("Helvetica Neue", 3, 13)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel11.setText("%");
+
+        txtValorFinal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtValorFinalActionPerformed(evt);
+            }
+        });
+
+        jLabel12.setFont(new java.awt.Font("Helvetica Neue", 3, 13)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel12.setText("Valor Final");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -187,6 +228,12 @@ public class RegistroDeVentas extends javax.swing.JFrame {
                                     .addComponent(txtNombreApellido, javax.swing.GroupLayout.DEFAULT_SIZE, 210, Short.MAX_VALUE)
                                     .addComponent(txtComuna))))
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addGap(138, 138, 138)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnBuscarCliente))
+                                .addContainerGap())
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -194,16 +241,21 @@ public class RegistroDeVentas extends javax.swing.JFrame {
                                         .addComponent(jLabel5)
                                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel7)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel7)
+                                            .addComponent(jLabel10))
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtemail)
-                                        .addContainerGap())))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addGap(138, 138, 138)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(btnBuscarCliente))
-                                .addContainerGap())))))
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(txtemail)
+                                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                                .addComponent(cmbDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(jLabel11)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(jLabel12)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(txtValorFinal)))
+                                        .addContainerGap())))))))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(218, 218, 218)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -213,7 +265,7 @@ public class RegistroDeVentas extends javax.swing.JFrame {
                 .addComponent(btnRegistroVenta)
                 .addGap(46, 46, 46)
                 .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 98, Short.MAX_VALUE)
                 .addComponent(btnVolverMenu)
                 .addGap(100, 100, 100))
         );
@@ -250,7 +302,12 @@ public class RegistroDeVentas extends javax.swing.JFrame {
                         .addGap(18, 18, 18)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
-                    .addComponent(txtCelular, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtCelular, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel10)
+                    .addComponent(cmbDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel11)
+                    .addComponent(txtValorFinal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel12))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -269,7 +326,9 @@ public class RegistroDeVentas extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -286,7 +345,7 @@ public class RegistroDeVentas extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVolverMenuActionPerformed
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-        // TODO add your handling code here:
+        limpiarCampos();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
     private void btnBuscarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarClienteActionPerformed
@@ -297,6 +356,14 @@ public class RegistroDeVentas extends javax.swing.JFrame {
         registrarVenta();
     }//GEN-LAST:event_btnRegistroVentaActionPerformed
 
+    private void cmbDescuentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbDescuentoActionPerformed
+        aplicarDescuento();
+    }//GEN-LAST:event_cmbDescuentoActionPerformed
+
+    private void txtValorFinalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtValorFinalActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtValorFinalActionPerformed
+
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -304,7 +371,11 @@ public class RegistroDeVentas extends javax.swing.JFrame {
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnRegistroVenta;
     private javax.swing.JButton btnVolverMenu;
+    private javax.swing.JComboBox<String> cmbDescuento;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -324,6 +395,7 @@ public class RegistroDeVentas extends javax.swing.JFrame {
     private javax.swing.JTextField txtComuna;
     private javax.swing.JTextField txtDireccion;
     private javax.swing.JTextField txtNombreApellido;
+    private javax.swing.JTextField txtValorFinal;
     private javax.swing.JTextField txtemail;
     // End of variables declaration//GEN-END:variables
 
@@ -406,64 +478,102 @@ public class RegistroDeVentas extends javax.swing.JFrame {
         }
     }
     
-    // ✅ MÉTODO PARA REGISTRAR VENTA
+    // ✅ MÉTODO CORREGIDO PARA REGISTRAR VENTA
     private void registrarVenta() {
         // Validar cliente seleccionado
         if (clienteSeleccionado == null) {
             JOptionPane.showMessageDialog(this, "❌ Primero busque y seleccione un cliente");
             return;
         }
-        
+
         // Validar equipo seleccionado
         int filaSeleccionada = tablaEquipos.getSelectedRow();
         if (filaSeleccionada == -1) {
             JOptionPane.showMessageDialog(this, "❌ Seleccione un equipo de la tabla");
             return;
         }
-        
+
+        // Validar que tenemos precioOriginal
+        if (precioOriginal == 0) {
+            JOptionPane.showMessageDialog(this, "❌ Error: Precio no disponible. Seleccione el equipo nuevamente");
+            return;
+        }
+
         // Obtener datos del equipo seleccionado
         int idEquipo = (int) tablaEquipos.getValueAt(filaSeleccionada, 0);
-        double precio = Double.parseDouble(tablaEquipos.getValueAt(filaSeleccionada, 6).toString().replace("$", "").replace(",", ""));
         int stock = (int) tablaEquipos.getValueAt(filaSeleccionada, 7);
-        
+        String nombreEquipo = tablaEquipos.getValueAt(filaSeleccionada, 2).toString();
+
         // Validar stock
         if (stock < 1) {
             JOptionPane.showMessageDialog(this, "❌ Stock insuficiente para este equipo");
             return;
         }
-        
+
+        // Obtener descuento seleccionado
+        String descuentoStr = (String) cmbDescuento.getSelectedItem();
+        double descuento = Double.parseDouble(descuentoStr.replace("%", ""));
+
+        // Calcular precio con descuento correctamente
+        double descuentoMonto = precioOriginal * (descuento / 100);
+        double precioConDescuento = precioOriginal - descuentoMonto;
+
         // Crear objeto Venta
         Venta venta = new Venta();
         venta.setId_cliente(clienteSeleccionado.getId_cliente());
         venta.setId_equipo(idEquipo);
-        venta.setCantidad(1); // Siempre 1 por ahora
-        venta.setTotal(precio);
-        
-        // Registrar venta
+        venta.setCantidad(1);
+        venta.setSubtotal(precioOriginal); // Precio sin descuento
+        venta.setDescuento(descuento);     // Porcentaje de descuento
+        venta.setTotal(precioConDescuento); // Precio final con descuento
+
+        // ✅ USAR EL NUEVO MÉTODO CON VALIDACIÓN INTEGRADA
         VentaDAO ventaDAO = new VentaDAO();
-        boolean ventaRegistrada = ventaDAO.registrarVenta(venta);
-        
+        boolean ventaRegistrada = ventaDAO.registrarVentaConValidacion(venta);
+
         if (ventaRegistrada) {
-            JOptionPane.showMessageDialog(this, "✅ Venta registrada correctamente\n" +
-                                              "Cliente: " + clienteSeleccionado.getNombre_completo() + "\n" +
-                                              "Equipo: " + tablaEquipos.getValueAt(filaSeleccionada, 2) + "\n" +
-                                              "Total: " + String.format("$%,.0f", precio));
-            
+            String mensaje = "✅ Venta registrada correctamente\n" +
+                            "Cliente: " + clienteSeleccionado.getNombre_completo() + "\n" +
+                            "Equipo: " + nombreEquipo + "\n" +
+                            "Precio original: " + String.format("$%,.0f", precioOriginal) + "\n";
+
+            if (descuento > 0) {
+                mensaje += "Descuento: " + (int)descuento + "%\n" +
+                          "Total con descuento: " + String.format("$%,.0f", precioConDescuento);
+            } else {
+                mensaje += "Total: " + String.format("$%,.0f", precioConDescuento);
+            }
+
+            JOptionPane.showMessageDialog(this, mensaje);
+
             // ✅ ACTUALIZAR TABLA Y LIMPIAR
             cargarEquiposDisponibles();
             limpiarCampos();
-            
+
         } else {
-            JOptionPane.showMessageDialog(this, "❌ Error al registrar la venta");
+            // ❌ LA VENTA NO SE REGISTRÓ - POSIBLE COMPRA DUPLICADA
+            JOptionPane.showMessageDialog(this, 
+                "⚠️ COMPRA DUPLICADA\n\n" +
+                "El cliente " + clienteSeleccionado.getNombre_completo() + 
+                " ya compró anteriormente:\n" +
+                "• " + nombreEquipo + "\n\n" +
+                "No puede comprar el mismo producto dos veces.",
+                "Compra Duplicada", 
+                JOptionPane.WARNING_MESSAGE);
         }
     }
+  
     
     // ✅ MÉTODO PARA LIMPIAR CAMPOS
     private void limpiarCampos() {
         txtClienteRUT.setText("");
         limpiarCamposCliente();
         clienteSeleccionado = null;
+        equipoSeleccionado = null;
+        precioOriginal = 0;
         tablaEquipos.clearSelection();
+        cmbDescuento.setSelectedIndex(0);
+        txtValorFinal.setText("");
     }
     
     private void limpiarCamposCliente() {
@@ -496,4 +606,98 @@ public class RegistroDeVentas extends javax.swing.JFrame {
         }
     }
 
+    //✅ MÉTODO PARA INICIALIZAR COMBOBOX DE DESCUENTO
+    private void inicializarComboDescuento() {
+        cmbDescuento.removeAllItems();
+        cmbDescuento.addItem("0");
+        cmbDescuento.addItem("15");
+        cmbDescuento.addItem("30");
+        cmbDescuento.addItem("50");
+        cmbDescuento.setSelectedIndex(0);
+    }
+    
+    // ✅ MÉTODO PARA APLICAR DESCUENTO
+    private void aplicarDescuento() {
+    System.out.println("🔍 aplicarDescuento() ejecutándose...");
+    System.out.println("Equipo seleccionado: " + (equipoSeleccionado != null));
+    System.out.println("Precio original: " + precioOriginal);
+    
+    if (equipoSeleccionado == null || precioOriginal == 0) {
+        txtValorFinal.setText("Seleccione un equipo primero");
+        return;
+    }
+    
+    try {
+        String descuentoSeleccionado = (String) cmbDescuento.getSelectedItem();
+        System.out.println("Descuento seleccionado: " + descuentoSeleccionado);
+        
+        // ✅ CORREGIR: Extraer solo el número del descuento
+        double descuento = Double.parseDouble(descuentoSeleccionado.replace("%", ""));
+        
+        // ✅ CORREGIR: Calcular correctamente el precio con descuento
+        double descuentoMonto = precioOriginal * (descuento / 100);
+        double precioConDescuento = precioOriginal - descuentoMonto;
+
+        // ✅ CORREGIR: Formatear correctamente sin decimales
+        String texto = String.format("$%,.0f", precioConDescuento);
+        if (descuento > 0) {
+            texto += " (" + (int)descuento + "% desc.)";
+        }
+        
+        txtValorFinal.setText(texto);
+        System.out.println("✅ Precio original: " + precioOriginal);
+        System.out.println("✅ Descuento aplicado: " + descuento + "%");
+        System.out.println("✅ Precio final calculado: " + texto);
+        
+        txtValorFinal.setText(texto);
+        System.out.println("✅ Precio final calculado: " + texto);
+        
+    } catch (Exception e) {
+        System.out.println("❌ Error en aplicarDescuento: " + e.getMessage());
+        e.printStackTrace();
+        txtValorFinal.setText("Error en cálculo");
+    }
+   }
+    
+    // ✅ ACTUALIZAR EL MÉTODO DE SELECCIÓN DE EQUIPO
+    // (Cuando el usuario selecciona un equipo en la tabla)
+    private void tablaEquiposMouseClicked(java.awt.event.MouseEvent evt) {                                          
+    int fila = tablaEquipos.getSelectedRow();
+    if (fila >= 0) {
+        try {
+            System.out.println("🎯 Equipo seleccionado en fila: " + fila);
+            
+            // Obtener el precio de la tabla
+            String precioStr = tablaEquipos.getValueAt(fila, 6).toString();
+            System.out.println("Precio en tabla: " + precioStr);
+            
+            // Limpiar el formato del precio ($1,200,000 → 1200000)
+            precioStr = precioStr.replace("$", "").replace(",", "").replace(".", "").trim();
+            
+            // ✅ VERIFICAR que el string no esté vacío después de limpiar
+            if (precioStr.isEmpty()) {
+                throw new NumberFormatException("Precio vacío después de limpiar formato");
+            }
+            
+            precioOriginal = Double.parseDouble(precioStr);
+            
+            // Crear objeto equipo seleccionado
+            equipoSeleccionado = new Equipo();
+            equipoSeleccionado.setId_equipo((int) tablaEquipos.getValueAt(fila, 0));
+            
+            System.out.println("Precio original establecido: " + precioOriginal);
+            
+            // Aplicar descuento actual
+            aplicarDescuento();
+            
+        } catch (Exception e) {
+            System.out.println("❌ Error al seleccionar equipo: " + e.getMessage());
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error al seleccionar el equipo: " + e.getMessage());
+            }
+        }
+    }
 }
+    
+
+

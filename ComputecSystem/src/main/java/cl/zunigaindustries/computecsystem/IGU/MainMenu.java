@@ -1,10 +1,18 @@
 
 package cl.zunigaindustries.computecsystem.IGU;
 
+import cl.zunigaindustries.computecsystem.persistencia.ReporteDAO;
 import java.awt.Image;
+import java.io.FileWriter;
+import java.io.PrintWriter;
 import java.net.URL;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
 import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 
 public class MainMenu extends javax.swing.JFrame {
@@ -47,7 +55,7 @@ public class MainMenu extends javax.swing.JFrame {
         }
         // --- FIN DEL CÓDIGO PARA CARGAR IMÁGEN ---
         
-        
+        btnReporteTXT.addActionListener(e -> generarReporteTXT());
     }
 
   
@@ -73,6 +81,8 @@ public class MainMenu extends javax.swing.JFrame {
         btnTestConexion = new javax.swing.JButton();
         btnListaDeClientes = new javax.swing.JButton();
         btnListaEquipos = new javax.swing.JButton();
+        btnReporteTXT = new javax.swing.JButton();
+        btnReportes = new javax.swing.JButton();
 
         menu1.setLabel("File");
         menuBar1.add(menu1);
@@ -109,14 +119,15 @@ public class MainMenu extends javax.swing.JFrame {
             }
         });
 
-        jButton3.setText("Registro de Ventas");
+        jButton3.setText("Registrar Venta");
         jButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton3ActionPerformed(evt);
             }
         });
 
-        btnReporte.setText("Reporte");
+        btnReporte.setIcon(new javax.swing.ImageIcon(getClass().getResource("/trabajo-en-progreso.png"))); // NOI18N
+        btnReporte.setText("Descargar Reporte CSV");
         btnReporte.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnReporteActionPerformed(evt);
@@ -149,6 +160,21 @@ public class MainMenu extends javax.swing.JFrame {
             }
         });
 
+        btnReporteTXT.setIcon(new javax.swing.ImageIcon(getClass().getResource("/trabajo-en-progreso.png"))); // NOI18N
+        btnReporteTXT.setText("Descargar Reporte TXT");
+        btnReporteTXT.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnReporteTXTActionPerformed(evt);
+            }
+        });
+
+        btnReportes.setText("Reporte Ventas");
+        btnReportes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnReportesActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -169,20 +195,25 @@ public class MainMenu extends javax.swing.JFrame {
                 .addGap(30, 30, 30))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(27, 27, 27)
-                .addComponent(btnRegistrarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnListaDeClientes, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnRegistroDeEquipos)
-                .addGap(18, 18, 18)
-                .addComponent(btnListaEquipos)
-                .addGap(0, 45, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(114, 114, 114)
-                .addComponent(btnReporte, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(127, 127, 127))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnRegistrarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnListaDeClientes, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRegistroDeEquipos)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnListaEquipos)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnReportes)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnReporte)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnReporteTXT)
+                        .addGap(24, 24, 24))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -201,11 +232,13 @@ public class MainMenu extends javax.swing.JFrame {
                     .addComponent(btnRegistroDeEquipos)
                     .addComponent(btnListaDeClientes)
                     .addComponent(btnListaEquipos))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton3)
-                    .addComponent(btnReporte))
-                .addGap(94, 94, 94))
+                    .addComponent(btnReporte, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnReporteTXT, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnReportes, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(87, 87, 87))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -253,9 +286,7 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btnRegistroDeEquiposActionPerformed
 
     private void btnReporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteActionPerformed
-        Reportes pantalla = new Reportes();
-        pantalla.setVisible(true);
-        pantalla.setLocationRelativeTo(null);
+        generarReporteCSV();
     }//GEN-LAST:event_btnReporteActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
@@ -270,6 +301,16 @@ public class MainMenu extends javax.swing.JFrame {
         pantalla.setLocationRelativeTo(null);
     }//GEN-LAST:event_btnListaEquiposActionPerformed
 
+    private void btnReporteTXTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteTXTActionPerformed
+        generarReporteTXT();
+    }//GEN-LAST:event_btnReporteTXTActionPerformed
+
+    private void btnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportesActionPerformed
+        Reportes pantalla = new Reportes();
+        pantalla.setVisible(true);
+        pantalla.setLocationRelativeTo(null);
+    }//GEN-LAST:event_btnReportesActionPerformed
+
 
 
 
@@ -279,6 +320,8 @@ public class MainMenu extends javax.swing.JFrame {
     private javax.swing.JButton btnRegistrarCliente;
     private javax.swing.JButton btnRegistroDeEquipos;
     private javax.swing.JButton btnReporte;
+    private javax.swing.JButton btnReporteTXT;
+    private javax.swing.JButton btnReportes;
     private javax.swing.JButton btnTestConexion;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton5;
@@ -293,4 +336,233 @@ public class MainMenu extends javax.swing.JFrame {
     private java.awt.MenuBar menuBar1;
     private java.awt.MenuBar menuBar2;
     // End of variables declaration//GEN-END:variables
+
+    // ✅ MÉTODO PARA GENERAR REPORTE CSV
+    private void generarReporteCSV() {
+        try {
+            // Obtener datos del reporte
+            ReporteDAO reporteDAO = new ReporteDAO();
+            List<Object[]> ventas = reporteDAO.obtenerDatosVentas();
+            double totalGeneral = reporteDAO.obtenerTotalGeneral();
+
+            if (ventas.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "ℹ️ No hay ventas registradas para generar el reporte");
+                return;
+            }
+
+            // Crear diálogo para guardar archivo
+            JFileChooser fileChooser = new JFileChooser();
+            fileChooser.setDialogTitle("Guardar Reporte de Ventas");
+
+            // Sugerir nombre con fecha
+            String fechaActual = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
+            String nombreArchivo = "Reporte_Ventas_Computec_" + fechaActual + ".csv";
+            fileChooser.setSelectedFile(new java.io.File(nombreArchivo));
+
+            // Filtro para archivos CSV
+            FileNameExtensionFilter filter = new FileNameExtensionFilter("Archivos CSV (*.csv)", "csv");
+            fileChooser.setFileFilter(filter);
+
+            int userSelection = fileChooser.showSaveDialog(this);
+
+            if (userSelection == JFileChooser.APPROVE_OPTION) {
+                java.io.File archivo = fileChooser.getSelectedFile();
+
+                // Asegurar extensión .csv
+                if (!archivo.getName().toLowerCase().endsWith(".csv")) {
+                    archivo = new java.io.File(archivo.getAbsolutePath() + ".csv");
+                }
+
+                // Generar archivo CSV
+                try (PrintWriter writer = new PrintWriter(new FileWriter(archivo))) {
+                    // ✅ ENCABEZADOS
+                    writer.println("REPORTE DE VENTAS - COMPUTEC SYSTEM");
+                    writer.println("Fecha de generación: " + new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()));
+                    writer.println(); // Línea en blanco
+
+                    // ✅ ENCABEZADOS DE COLUMNAS CORREGIDOS
+                    writer.println("Cliente,Equipo Comprado,Subtotal,Descuento Aplicado,Total Final,Fecha Venta");
+
+                    // ✅ DATOS DE VENTAS CORREGIDOS
+                    for (Object[] venta : ventas) {
+                        String cliente = escapeCSV((String) venta[0]);
+                        String equipo = escapeCSV((String) venta[1]);
+                        String subtotal = String.format("$%,.0f", venta[2]);
+                        double descuentoPercent = (double) venta[3];
+                        String total = String.format("$%,.0f", venta[4]);
+                        String fecha = formatearFecha((String) venta[5]);
+
+                        String descuentoStr = descuentoPercent > 0 ? descuentoPercent + "%" : "0%";
+
+                        writer.println(cliente + "," + equipo + "," + subtotal + "," + descuentoStr + "," + total + "," + fecha);
+                    }
+
+                    // ✅ TOTAL GENERAL CORREGIDO
+                    writer.println(); // Línea en blanco
+                    writer.println(",,,TOTAL GENERAL," + String.format("$%,.0f", totalGeneral));
+
+                    // ✅ RESUMEN
+                    writer.println();
+                    writer.println("RESUMEN:");
+                    writer.println("Total de ventas:," + ventas.size());
+                    writer.println("Total general:," + String.format("$%,.0f", totalGeneral));
+                    writer.println("Promedio por venta:," + String.format("$%,.0f", totalGeneral / ventas.size()));
+
+                    JOptionPane.showMessageDialog(this, 
+                        "✅ Reporte CSV generado exitosamente:\n" +
+                        "Archivo: " + archivo.getName() + "\n" +
+                        "Ubicación: " + archivo.getParent() + "\n" +
+                        "Ventas registradas: " + ventas.size() + "\n" +
+                        "Total general: " + String.format("$%,.0f", totalGeneral));
+
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog(this, 
+                        "❌ Error al guardar el archivo:\n" + e.getMessage());
+                    e.printStackTrace();
+                }
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, 
+                "❌ Error al generar el reporte:\n" + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+
+    // ✅ MÉTODO PARA ESCAPAR TEXTO EN CSV (maneja comas y comillas)
+    private String escapeCSV(String texto) {
+    if (texto == null) return "";
+    
+    // Si el texto contiene comas, comillas o saltos de línea, encerrar en comillas
+    if (texto.contains(",") || texto.contains("\"") || texto.contains("\n")) {
+        // Escapar comillas internas duplicándolas
+        texto = texto.replace("\"", "\"\"");
+        return "\"" + texto + "\"";
+    }
+    
+    return texto;
+    }
+
+    // ✅ MÉTODO PARA GENERAR REPORTE EN TEXTO (TXT)
+    private void generarReporteTXT() {
+            try {
+            // Obtener datos del reporte
+            ReporteDAO reporteDAO = new ReporteDAO();
+            List<Object[]> ventas = reporteDAO.obtenerDatosVentas();
+            double totalGeneral = reporteDAO.obtenerTotalGeneral();
+
+            if (ventas.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "ℹ️ No hay ventas registradas para generar el reporte");
+                return;
+            }
+
+            // Crear diálogo para guardar archivo
+            JFileChooser fileChooser = new JFileChooser();
+            fileChooser.setDialogTitle("Guardar Reporte de Ventas (TXT)");
+
+            // Sugerir nombre con fecha
+            String fechaActual = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
+            String nombreArchivo = "Reporte_Ventas_Computec_" + fechaActual + ".txt";
+            fileChooser.setSelectedFile(new java.io.File(nombreArchivo));
+
+            // Filtro para archivos TXT
+            FileNameExtensionFilter filter = new FileNameExtensionFilter("Archivos de Texto (*.txt)", "txt");
+            fileChooser.setFileFilter(filter);
+
+            int userSelection = fileChooser.showSaveDialog(this);
+
+            if (userSelection == JFileChooser.APPROVE_OPTION) {
+                java.io.File archivo = fileChooser.getSelectedFile();
+
+                // Asegurar extensión .txt
+                if (!archivo.getName().toLowerCase().endsWith(".txt")) {
+                    archivo = new java.io.File(archivo.getAbsolutePath() + ".txt");
+                }
+
+                // Generar archivo TXT
+                try (PrintWriter writer = new PrintWriter(new FileWriter(archivo))) {
+                    // ✅ ENCABEZADO PRINCIPAL
+                    writer.println("=".repeat(80));
+                    writer.println("                REPORTE DE VENTAS - COMPUTEC SYSTEM");
+                    writer.println("=".repeat(80));
+                    writer.println("Fecha de generación: " + new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()));
+                    writer.println();
+
+                    // ✅ ENCABEZADOS DE COLUMNAS CORREGIDOS
+                    writer.println(String.format("%-25s %-20s %-12s %-10s %-12s %-15s", 
+                        "CLIENTE", "EQUIPO", "SUBTOTAL", "DESCUENTO", "TOTAL", "FECHA"));
+                    writer.println("-".repeat(100));
+
+                    // ✅ DATOS DE VENTAS CORREGIDOS
+                    for (Object[] venta : ventas) {
+                        String cliente = truncarTexto((String) venta[0], 23);
+                        String equipo = truncarTexto((String) venta[1], 18);
+                        String subtotal = String.format("$%,.0f", venta[2]);
+                        double descuentoPercent = (double) venta[3];
+                        String total = String.format("$%,.0f", venta[4]);
+                        String fecha = formatearFecha((String) venta[5]);
+
+                        String descuentoStr = descuentoPercent > 0 ? descuentoPercent + "%" : "0%";
+
+                        writer.println(String.format("%-25s %-20s %-12s %-10s %-12s %-15s", 
+                            cliente, equipo, subtotal, descuentoStr, total, fecha));
+                    }
+
+                    // ✅ TOTAL GENERAL
+                    writer.println();
+                    writer.println("RESUMEN DE VENTAS:");
+                    writer.println("─".repeat(40));
+                    writer.println(String.format("%-20s: %d", "Total de ventas", ventas.size()));
+                    writer.println(String.format("%-20s: $%,.0f", "Total general", totalGeneral));
+                    writer.println(String.format("%-20s: $%,.0f", "Promedio por venta", totalGeneral / ventas.size()));
+
+                    // ✅ PIE DE PÁGINA
+                    writer.println();
+                    writer.println("=".repeat(80));
+                    writer.println("Fin del reporte - Computec System");
+                    writer.println("=".repeat(80));
+
+                    JOptionPane.showMessageDialog(this, 
+                        "✅ Reporte TXT generado exitosamente:\n" +
+                        "Archivo: " + archivo.getName() + "\n" +
+                        "Ubicación: " + archivo.getParent() + "\n" +
+                        "Ventas registradas: " + ventas.size() + "\n" +
+                        "Total general: " + String.format("$%,.0f", totalGeneral));
+
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog(this, 
+                        "❌ Error al guardar el archivo:\n" + e.getMessage());
+                    e.printStackTrace();
+                }
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, 
+                "❌ Error al generar el reporte:\n" + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    // ✅ MÉTODO PARA TRUNCAR TEXTO SI ES MUY LARGO
+    private String truncarTexto(String texto, int maxLength) {
+    if (texto == null) return "";
+    if (texto.length() <= maxLength) return texto;
+    return texto.substring(0, maxLength - 3) + "...";
+    }
+
+    // ✅ MÉTODO PARA FORMATEAR FECHA (opcional)
+    private String formatearFecha(String fechaSQL) {
+        if (fechaSQL == null || fechaSQL.length() < 10) return fechaSQL;
+        try {
+            // Convertir de "YYYY-MM-DD HH:MM:SS" a "DD/MM/YYYY"
+            return fechaSQL.substring(8, 10) + "/" + fechaSQL.substring(5, 7) + "/" + fechaSQL.substring(0, 4);
+        } catch (Exception e) {
+            return fechaSQL;
+        }
+    }
+        
+        
 }
+
+

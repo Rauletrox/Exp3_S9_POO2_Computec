@@ -146,7 +146,21 @@ public Cliente obtenerClientePorId(int idCliente) {
     }
     return null;
     }
-    
-    
+    // ✅ MÉTODO PARA ELIMINAR CLIENTE EN ClienteDAO.java
+    public boolean eliminarCliente(int idCliente) {
+        String sql = "DELETE FROM clientes WHERE id_cliente = ?";
+
+        try (PreparedStatement statement = conexion.prepareStatement(sql)) {
+            statement.setInt(1, idCliente);
+            int filasEliminadas = statement.executeUpdate();
+            return filasEliminadas > 0;
+
+        } catch (SQLException e) {
+            System.out.println("❌ Error al eliminar cliente: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     //Aquí agregaré los demás metodos para actualizar
 }

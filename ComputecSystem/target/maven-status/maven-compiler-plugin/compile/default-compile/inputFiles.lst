@@ -1,4 +1,5 @@
 /Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/IGU/ActualizarCliente.java
+/Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/IGU/ActualizarEquipos.java
 /Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/IGU/ListaClientes.java
 /Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/IGU/ListaDeEquipos.java
 /Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/IGU/MainMenu.java
@@ -13,4 +14,5 @@
 /Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/persistencia/ClienteDAO.java
 /Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/persistencia/DatabaseConnection.java
 /Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/persistencia/EquipoDAO.java
+/Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/persistencia/ReporteDAO.java
 /Users/raulzunigagonzalez/Desktop/Raul - Escritorio Mac/POO2/Semana 08/ComputecSystem/src/main/java/cl/zunigaindustries/computecsystem/persistencia/VentaDAO.java

@@ -7,6 +7,7 @@ import java.awt.Image;
 import java.net.URL;
 import java.util.List;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 
 
 public class ListaClientes extends javax.swing.JFrame {
@@ -67,6 +68,7 @@ public class ListaClientes extends javax.swing.JFrame {
         btnVolverAlMenu = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         ListadoDeClientes = new javax.swing.JTable();
+        btnEliminarCliente = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -108,6 +110,13 @@ public class ListaClientes extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(ListadoDeClientes);
 
+        btnEliminarCliente.setText("ELIMINAR CLIENTE");
+        btnEliminarCliente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarClienteActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -129,8 +138,10 @@ public class ListaClientes extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 764, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 12, Short.MAX_VALUE))
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(139, 139, 139)
+                .addGap(50, 50, 50)
                 .addComponent(btnActualizarCliente)
+                .addGap(47, 47, 47)
+                .addComponent(btnEliminarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnVolverAlMenu)
                 .addGap(79, 79, 79))
@@ -149,7 +160,8 @@ public class ListaClientes extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnActualizarCliente)
-                    .addComponent(btnVolverAlMenu))
+                    .addComponent(btnVolverAlMenu)
+                    .addComponent(btnEliminarCliente))
                 .addGap(13, 13, 13))
         );
 
@@ -204,11 +216,16 @@ public class ListaClientes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnActualizarClienteActionPerformed
 
+    private void btnEliminarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarClienteActionPerformed
+         eliminarCliente();
+    }//GEN-LAST:event_btnEliminarClienteActionPerformed
+
     
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTable ListadoDeClientes;
     private javax.swing.JButton btnActualizarCliente;
+    private javax.swing.JButton btnEliminarCliente;
     private javax.swing.JButton btnVolverAlMenu;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -273,7 +290,8 @@ public class ListaClientes extends javax.swing.JFrame {
         
         // Establecer el modelo en la tabla
         ListadoDeClientes.setModel(model);
-              // ✅ OCULTAR COLUMNA ID SOLO SI EXISTE
+        
+        // ✅ OCULTAR COLUMNA ID SOLO SI EXISTE
         try {
             if (ListadoDeClientes.getColumnModel().getColumnCount() > 0) {
                 ListadoDeClientes.removeColumn(ListadoDeClientes.getColumnModel().getColumn(0));
@@ -326,5 +344,56 @@ public class ListaClientes extends javax.swing.JFrame {
         ClienteDAO clienteDAO = new ClienteDAO();
         return clienteDAO.obtenerClientePorId(idCliente);
     }
+
+    private void eliminarCliente() {
+      int filaSeleccionada = ListadoDeClientes.getSelectedRow();
+        
+        if (filaSeleccionada == -1) {
+            JOptionPane.showMessageDialog(this, "❌ Por favor, seleccione un cliente de la lista");
+            return;
+        }
+        
+        try {
+            // Obtener datos del cliente seleccionado
+            int idCliente = (int) ListadoDeClientes.getModel().getValueAt(filaSeleccionada, 0);
+            String nombreCliente = (String) ListadoDeClientes.getModel().getValueAt(filaSeleccionada, 1);
+            String rutCliente = (String) ListadoDeClientes.getModel().getValueAt(filaSeleccionada, 2);
+            
+            // Confirmar eliminación
+            int confirmacion = JOptionPane.showConfirmDialog(
+                this, 
+                "¿Está seguro de que desea eliminar al cliente:\n" + 
+                nombreCliente + " (RUT: " + rutCliente + ")?\n\n" +
+                "⚠️ Esta acción no se puede deshacer.", 
+                "Confirmar Eliminación", 
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+            );
+            
+            if (confirmacion == JOptionPane.YES_OPTION) {
+                // Eliminar de la base de datos
+                ClienteDAO clienteDAO = new ClienteDAO();
+                boolean eliminado = clienteDAO.eliminarCliente(idCliente);
+                
+                if (eliminado) {
+                    JOptionPane.showMessageDialog(this, "✅ Cliente eliminado correctamente");
+                    cargarClientesEnTabla(); // Actualizar la tabla
+                } else {
+                    JOptionPane.showMessageDialog(this, "❌ Error al eliminar el cliente");
+                }
+            }
+            
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "❌ Error al eliminar el cliente: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
     
+    // ✅ MÉTODO PARA REFRESCAR LA TABLA (puede ser útil para futuras implementaciones)
+    public void refrescarTabla() {
+        cargarClientesEnTabla();
+        System.out.println("🔄 Lista de clientes actualizada");
+    }
 }
+    
+
